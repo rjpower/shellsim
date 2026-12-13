@@ -98,6 +98,7 @@ const ERRNO_INVAL: i32 = 28;
 const ERRNO_EXIST: i32 = 20;
 const ERRNO_ISDIR: i32 = 31;
 const ERRNO_NOENT: i32 = 44;
+const ERRNO_NOSYS: i32 = 52;
 const ERRNO_NOTDIR: i32 = 54;
 const ERRNO_NOTEMPTY: i32 = 55;
 const ERRNO_PERM: i32 = 63;
@@ -2581,6 +2582,15 @@ fn build_linker(engine: &Engine) -> Linker<Host> {
             "wasi_snapshot_preview1",
             "path_remove_directory",
             path_remove_directory,
+        )
+        .expect("unique WASI import");
+    // Guests such as pytest can recover from an unavailable symlink operation.
+    // Refuse before reading either guest path or mutating the virtual filesystem.
+    linker
+        .func_wrap(
+            "wasi_snapshot_preview1",
+            "path_symlink",
+            |_: u32, _: u32, _: u32, _: u32, _: u32| ERRNO_NOSYS,
         )
         .expect("unique WASI import");
     linker
