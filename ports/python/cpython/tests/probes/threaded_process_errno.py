@@ -22,6 +22,12 @@ def check_errno():
         raise AssertionError("missing path opened")
 
 
+# Temporary directory users compare new file ownership to the process identity.
+with open("/tmp/identity", "wb") as stream:
+    owner = os.fstat(stream.fileno())
+    assert os.getuid() == os.geteuid() == owner.st_uid
+    assert os.getgid() == os.getegid() == owner.st_gid
+
 check_errno()
 completed = []
 

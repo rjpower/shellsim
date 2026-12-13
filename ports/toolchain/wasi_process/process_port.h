@@ -10,6 +10,10 @@ extern "C" {
 
 int kill(pid_t pid, int signal_number);
 pid_t getppid(void);
+uid_t getuid(void);
+uid_t geteuid(void);
+gid_t getgid(void);
+gid_t getegid(void);
 
 #ifdef __cplusplus
 }

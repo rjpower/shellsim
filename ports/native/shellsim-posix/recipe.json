@@ -24,7 +24,7 @@
       {
         "path": "toolchain/wasi_process/process.c",
         "destination": "process.c",
-        "sha256": "f276fbb293b0d07e2c4a164f319ec332e0d77247ad70f8d1d2b626be061eaba7"
+        "sha256": "0191ec72a2879d0f866e7d711139acdb6ce0910962b1a68af412d1979f068b6b"
       },
       {
         "path": "toolchain/wasi_process/exec.c",
@@ -39,7 +39,7 @@
       {
         "path": "toolchain/wasi_process/process_port.h",
         "destination": "include/process_port.h",
-        "sha256": "42f5b24baa92c300dee0756d4faff51364274c6cac977978581f6d7ccc06714f"
+        "sha256": "365e08d9266f1e3c8f674ebd22be278f74a88b0d80cacfea64f326ef7f0c5142"
       },
       {
         "path": "toolchain/wasi_process/process_abi.h",
@@ -97,7 +97,7 @@
         "sha256": "e3c80aa2ed9bff384958911ae0a9ee02aca21ef4f37969cd01e98a07fbb528d9"
       }
     ],
-    "sha256": "d809141b2ddfe1865bbe066df84225570c1465e865f0cc47bcd364f72af4a6c7"
+    "sha256": "de123060af95825521b1a9b0d0631302d8ef6b568a7801600c14de6183f72881"
   },
   "target_dependencies": [],
   "exports": {
