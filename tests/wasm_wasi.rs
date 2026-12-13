@@ -1458,6 +1458,25 @@ fn wasi_directory_reads_truncate_headers_and_validate_guest_buffers() {
 }
 
 #[test]
+fn wasi_symlink_returns_nosys_without_creating_a_link() {
+    let mut environment = Environment::new();
+    install(
+        &mut environment,
+        r#"(module
+        (import "wasi_snapshot_preview1" "path_symlink" (func $symlink (param i32 i32 i32 i32 i32) (result i32)))
+        (import "wasi_snapshot_preview1" "proc_exit" (func $exit (param i32)))
+        (memory (export "memory") 1)
+        (data (i32.const 64) "targetwork/link")
+        (func (export "_start")
+            (call $exit (call $symlink (i32.const 64) (i32.const 6) (i32.const 4)
+                (i32.const 70) (i32.const 9)))))"#,
+    );
+    // Preview 1 ENOSYS lets the guest continue after an optional symlink attempt.
+    assert_eq!(run(&mut environment, "/app"), (52, Vec::new(), Vec::new()));
+    assert!(!environment.vfs.lexists("/", "/work/link"));
+}
+
+#[test]
 fn wasi_readlink_copies_only_a_bounded_target_prefix() {
     let mut environment = Environment::new();
     environment
