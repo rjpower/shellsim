@@ -40,6 +40,12 @@ extern int shellsim_process_identity(int operation);
 pid_t getpid(void) { return shellsim_process_identity(SHELLSIM_PROCESS_ID_SELF); }
 pid_t getppid(void) { return shellsim_process_identity(SHELLSIM_PROCESS_ID_PARENT); }
 
+/* The virtual filesystem and id command use one root account for every process. */
+uid_t getuid(void) { return 0; }
+uid_t geteuid(void) { return getuid(); }
+gid_t getgid(void) { return 0; }
+gid_t getegid(void) { return getgid(); }
+
 extern void (*__real_signal(int signal_number, void (*handler)(int)))(int);
 __attribute__((import_module("shellsim_posix_v1"), import_name("descriptor_open")))
 extern int shellsim_descriptor_open(int directory, const char *path, int flags, uint32_t mode);

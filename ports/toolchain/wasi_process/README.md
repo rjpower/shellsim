@@ -35,6 +35,8 @@ the pinned WASI libc's synchronous `signal()`/`raise()` callbacks. CPython's
 External virtual `kill` does not deliver those callbacks, and WebAssembly
 traps are not converted into C signals. Fatal SDK `raise()` ends as a Wasm trap,
 which shellsim reports as a failed program rather than a POSIX wait signal.
+The real and effective UID and GID queries return the virtual root account's
+IDs, matching `id` and file ownership. They never consult the host account.
 Virtual `getpid` and `getppid` replace SDK 34's constant PID stub in the fixed
 interpreter. Process identity, shebang resolution and executable format checks
 come from the virtual kernel; a shebang replaces the child image under the same
